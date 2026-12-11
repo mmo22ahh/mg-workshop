@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: al-motakhasses
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node cloud-server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: WORKSHOP_PIN
+        sync: false
+      - key: MASTER_DELETE_PIN
+        value: "5555"

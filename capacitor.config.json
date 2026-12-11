@@ -1,0 +1,17 @@
+{
+  "appId": "com.mgworkshop.app",
+  "appName": "مركز صيانة MG",
+  "webDir": "app",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

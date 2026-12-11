@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>تتبع عربيتك</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="fonts.css"><script src="xray.js"></script>
+<style>
+:root{--bg:#070a0f;--sf:#12151b;--ln:#23262e;--ink:#f2f3f5;--mut:#9aa0ab;--red:#e5101d;--ok:#34d399;--amb:#fbbf24;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.6}
+.w{max-width:480px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:14px}
+.pl{background:#f2f3f5;color:#0b0c0f;font-weight:800;border-radius:6px;padding:0 10px;display:inline-block}
+.row{display:flex;gap:10px;align-items:center}
+button,a.b{font:800 16px Cairo,Tahoma,sans-serif;border:0;border-radius:14px;height:50px;flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.stp{display:flex;position:relative}.stp:before{content:"";position:absolute;top:8px;right:12%;left:12%;height:2px;background:#2a2e37}.stp div{flex:1;text-align:center;font-size:13px;font-weight:700;position:relative}.stp i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 6px;background:#3a3f4a}
+.stars{display:flex;gap:8px;justify-content:center;margin:10px 0}.star{flex:none;width:44px;height:44px;border-radius:12px;background:#1c1f26;color:#64748b;border:1px solid var(--ln);font-size:22px;line-height:1}.star.on{color:#fbbf24;border-color:#fbbf24;background:rgba(251,191,36,.12)}
+textarea{width:100%;background:#0c0f14;color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:10px;font:14px Cairo,Tahoma,sans-serif;min-height:66px;resize:vertical}
+</style></head><body><div class="w" id="a"><p style="text-align:center;color:#9aa0ab">جاري التحميل...</p></div>
+<script>
+const T=new URLSearchParams(location.search).get('t')||'';const $=s=>document.querySelector(s);
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=v=>(+v||0).toLocaleString('en',{maximumFractionDigits:2});
+let curRating=0;
+async function get(){const r=await fetch('/api/track?t='+encodeURIComponent(T));if(!r.ok)throw 0;return r.json()}
+async function decide(lid,d){const r=await fetch('/api/track/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,lid,d})});if(r.ok)draw(await r.json())}
+function pickRate(v){curRating=v;document.querySelectorAll('.star').forEach(function(b,i){b.classList.toggle('on',i<v)})}
+async function sendFeedback(){if(!curRating)return;const txt=(($('#rvtxt')||{}).value||'').trim();const btn=$('#rvbtn');if(btn)btn.disabled=true;try{const r=await fetch('/api/track/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,rating:curRating,comment:txt})});if(r.ok)draw(await r.json())}finally{if(btn)btn.disabled=false}}
+function draw(d){const j=d.job,st=['استلام','فحص','شغل','جاهزة'],cur=j.done?3:d.stage;
+if(d.review&&!curRating)curRating=d.review.rating||0;
+const head=j.done?'عربيتك اتسلّمت. شكراً لتعاملك معانا':j.ready?'عربيتك جاهزة للتسليم':d.stage===2?'عربيتك تحت الشغل':d.stage===1?'بنفحص عربيتك':'استلمنا عربيتك';
+const doing=Object.keys(d.zones).filter(z=>d.zones[z]==='work').map(XR.name).join('، ');
+const sp=!!d.showPrices;
+const sum=sp?d.items.reduce((a,i)=>a+(+i.qty||0)*(+i.price||0),0):0;
+const invHtml=d.inv?`<div class="card" style="border-color:rgba(52,211,153,.35)"><div class="row" style="justify-content:space-between"><b>ملخص الفاتورة النهائية</b><span style="color:var(--ok);font-weight:800">#${e(d.inv.no||'')}</span></div><div style="font-size:13px;color:var(--mut);margin:4px 0">${new Date(d.inv.date).toLocaleString('ar-EG')} • طريقة الدفع: ${e(d.inv.method||'كاش')}</div>${d.inv.disc?`<div class="row" style="justify-content:space-between;font-size:14px"><span>الخصم</span><span>- ${n(d.inv.disc)} ج.م</span></div>`:''}${d.inv.tax?`<div class="row" style="justify-content:space-between;font-size:14px"><span>الضريبة</span><span>${n(d.inv.tax)} ج.م</span></div>`:''}<div class="row" style="justify-content:space-between;padding-top:6px;border-top:1px solid var(--ln);margin-top:6px"><span>الصافي النهائي</span><b style="font-size:20px;color:var(--ok)">${n(d.inv.total)} ج.م</b></div>${d.inv.next?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#0c0f14;font-size:13px;color:#fbbf24"><b>تذكير الصيانة القادمة:</b> ${e(d.inv.next)}</div>`:''}</div>`:'';
+const revHtml=j.done?`<div class="card">${d.review?`<div style="text-align:center"><b style="color:var(--ok)">شكراً لتقييمك ★ (${d.review.rating}/5)</b>${d.review.comment?`<p style="margin:6px 0 0;color:var(--mut);font-size:14px">${e(d.review.comment)}</p>`:''}</div>`:`<b>قيّم تجربتك مع ${e(d.shop.name)}</b><p style="margin:4px 0 0;font-size:13px;color:var(--mut)">رأيك يساعدنا نحسّن الخدمة دايماً:</p><div class="stars">${[1,2,3,4,5].map(v=>`<button type="button" class="star ${curRating>=v?'on':''}" onclick="pickRate(${v})">★</button>`).join('')}</div><textarea id="rvtxt" placeholder="اكتب ملاحظتك أو رأيك في الشغل (اختياري)..."></textarea><div class="row" style="margin-top:10px"><button id="rvbtn" style="background:var(--ok);color:#06251a" onclick="sendFeedback()">إرسال التقييم</button></div>`}</div>`:'';
+$('#a').innerHTML=`<div class="row"><img src="logo.png" alt="" style="width:42px;height:42px"><div style="flex:1"><b style="font-size:18px">${e(d.shop.name)}</b><div style="font-size:12px;color:var(--mut)">تتبع عربيتك مباشرة</div></div><span style="color:var(--ok);font-size:12px;font-weight:700">مباشر</span></div>
+<div class="card"><div style="background:#070a0f;border-radius:16px;padding:8px 8px 2px">${XR.xray(d.zones,{numbers:false})}</div><div class="row" style="justify-content:space-between;padding:8px 4px 0"><b>${e(j.car)}</b><span class="pl">${e(j.plate)}</span></div>${j.tech?`<div style="font-size:12px;color:var(--mut);padding:2px 4px 0">الفني المسؤول: ${e(j.tech)}</div>`:''}</div>
+<div><div style="font-weight:800;font-size:20px">${head}${doing&&!j.ready&&!j.done?': '+e(doing):''}</div>${j.bay&&!j.done?`<div style="color:var(--mut);font-size:14px">مكان العربية: ${e(j.bay)}</div>`:''}</div>
+${d.pend.map(p=>`<div class="card" style="border:2px solid var(--amb);background:#1a1710"><div style="color:var(--amb);font-weight:800;font-size:14px">محتاجين موافقتك</div><div style="font-weight:700;margin:6px 0 2px">${e(p.name)}${p.zone?' ('+e(XR.name(p.zone))+')':''}</div><div style="color:var(--mut)">${sp?`${p.qty} × ${n(p.price)} = <b style="color:var(--ink)">${n(p.qty*p.price)} ج.م</b>`:`الكمية: <b style="color:var(--ink)">${p.qty}</b>`}</div><div class="row" style="margin-top:12px"><button style="flex:2;background:var(--ok);color:#06251a" onclick="decide('${p.id}','ok')">موافق</button><button style="background:#1c1f26;color:var(--ink);border:1px solid #2f333c;font-size:15px" onclick="decide('${p.id}','no')">مش دلوقتي</button></div></div>`).join('')}
+<div class="card"><div class="stp">${st.map((x,i)=>`<div><i style="${i<cur?'background:var(--ok)':i===cur?'background:var(--red);box-shadow:0 0 0 5px rgba(229,16,29,.25)':''}"></i><span style="color:${i<=cur?'var(--ink)':'var(--mut)'}">${x}</span></div>`).join('')}</div></div>
+${d.items.length?`<div class="card"><b>اللي اتعمل لحد دلوقتي</b>${d.items.map(i=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln)"><span>${e(i.name)} <span style="color:var(--mut)">x${i.qty}</span></span>${sp?`<b>${n(i.qty*i.price)}</b>`:''}</div>`).join('')}${sp?`<div class="row" style="justify-content:space-between;padding-top:8px"><span style="color:var(--mut)">الإجمالي لحد دلوقتي</span><b style="font-size:20px">${n(sum)} ج.م</b></div>`:''}</div>`:''}
+${invHtml}
+${revHtml}
+${d.shop.phone?`<div class="row"><a class="b" style="background:#1c1f26;color:var(--ink);border:1px solid #2f333c" href="tel:${e(d.shop.phone)}">كلّم الورشة</a></div>`:''}`}
+let busy=false;async function tick(){if(busy)return;if(document.activeElement&&document.activeElement.id==='rvtxt')return;busy=true;try{draw(await get())}catch(x){$('#a').innerHTML='<div class="card"><b>الرابط ده مش شغال</b><p style="color:var(--mut)">اتأكد إنك على واي فاي الورشة، أو اطلب رابط جديد من الاستقبال.</p></div>'}busy=false}
+tick();setInterval(tick,5000);
+</script></body></html>

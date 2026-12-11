@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">مركز صيانة MG</string>
+    <string name="title_activity_main">مركز صيانة MG</string>
+    <string name="package_name">com.mgworkshop.app</string>
+    <string name="custom_url_scheme">com.mgworkshop.app</string>
+</resources>

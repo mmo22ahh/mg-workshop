@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<title>المتخصص — تعذر الاتصال بالسيرفر</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#f2f5f9;--sf:#fff;--ink:#1f2d3d;--mut:#6b7c8d;--ln:#e3e9f0;--pr:#d6000a;--prs:rgba(214,0,10,.12);--bad:#d4493f}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0c0f;--sf:#14161b;--ink:#f2f3f5;--mut:#9aa0ab;--ln:#23262e;--pr:#e5101d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px;max-width:500px;width:100%}
+h2{margin:0 0 8px}
+p{color:var(--mut);margin:0 0 14px}
+input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 .95rem Cairo,Tahoma,sans-serif;padding:9px 16px;border:0;border-radius:10px;background:var(--pr);color:#fff;cursor:pointer}
+.btn.o{background:var(--prs);color:var(--ink)}
+.err{color:var(--bad);font-size:.9rem;margin-bottom:10px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>🌐 تعذر الاتصال بالسيرفر الأونلاين</h2>
+  <p>تأكد من اتصالك بالإنترنت أو إن السيرفر شغال، أو عدّل رابط السيرفر أو ارجع للوضع المحلي.</p>
+  <input id="u" dir="ltr" placeholder="https://example.com">
+  <div id="st" class="err"></div>
+  <div class="row">
+    <button class="btn" id="r">🔄 إعادة المحاولة</button>
+    <button class="btn o" id="s">🔗 حفظ والاتصال</button>
+    <button class="btn o" id="l">💻 التحويل للوضع المحلي</button>
+  </div>
+</div>
+<script src="offline.js"></script>
+</body>
+</html>

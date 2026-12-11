@@ -1,0 +1,103 @@
+{
+  "name": "mg-workshop",
+  "version": "1.0.0",
+  "description": "مركز صيانة MG - نظام إدارة ورشة صيانة سيارات MG",
+  "main": "main.js",
+  "author": "مركز صيانة MG <support@mgworkshop.local>",
+  "homepage": "https://localhost",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "server": "node cloud-server.js",
+    "test": "node tests/run-tests.js",
+    "build:mac": "electron-builder --mac",
+    "build:mac:universal": "electron-builder --mac --universal",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:linux:deb": "python3 scripts/build-deb.py",
+    "cap:sync": "node scripts/write-build-hash.js && npx cap sync android",
+    "open:android": "npx cap open android",
+    "build:android": "node scripts/write-build-hash.js && npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.mgworkshop.app",
+    "productName": "مركز صيانة MG",
+    "artifactName": "MG-Workshop-${version}-${os}-${arch}.${ext}",
+    "compression": "normal",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "cloud-server.js",
+      "app/**/*",
+      "build/icon.png",
+      "assets/icon.png",
+      "assets/icon.icns",
+      "assets/icon.ico",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "assets/icon.icns",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "المتخصص",
+      "artifactName": "AlMotakhasses-${version}-mac-${arch}.dmg"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "المتخصص",
+      "uninstallDisplayName": "المتخصص",
+      "artifactName": "AlMotakhasses-Setup-${version}.exe"
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "Office",
+      "maintainer": "demo <demo@local.app>",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
