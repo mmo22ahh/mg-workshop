@@ -1,6 +1,6 @@
 (function () {
-  const APP_NAME = 'نادوره MG';
-  const APP_VERSION = '1.0.2';
+  const APP_NAME = 'MG';
+  const APP_VERSION = '1.0.3';
   const COLS = [
     'parts',
     'cust',
@@ -38,7 +38,7 @@
   const base = () => ({
     set: {
       shop: APP_NAME,
-      bays: [1, 2, 3].map((i) => ({ id: 'b' + i, name: 'صيانة ' + i })),
+      bays: [1, 2, 3, 4, 5, 6].map((i) => ({ id: 'b' + i, name: 'ونش ' + i })),
       partners: [
         { id: 'p1', name: 'الشريك الأول', mark: 'ش1', comm: 0 },
         { id: 'p2', name: 'الشريك الثاني', mark: 'ش2', comm: 0 },

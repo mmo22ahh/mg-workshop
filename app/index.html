@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>نادوره MG</title>
+<title>MG</title>
 <link rel="icon" href="logo.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' capacitor:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: capacitor:; media-src 'self' data: blob: capacitor:; connect-src 'self' http: https: ws: wss:">
 <link rel="stylesheet" href="fonts.css">
@@ -424,7 +424,7 @@ const canSee=k=>{const r=curRole();if(r==='admin')return true;if(r==='cashier')r
 const logAudit=(action,detail,undo)=>{D.audit=D.audit||[];const u=curUser();const rec={id:uid(),date:Date.now(),user:u?u.name:'المدير',role:curRole(),action,detail};if(undo)rec.undo=undo;D.audit.unshift(rec);if(D.audit.length>800)D.audit.length=800};
 function userLogin(pin){const p=normDig(pin);const u=activeUsers().find(x=>normDig(x.pin)===p);if(!u)return toast('كود المستخدم غير صحيح');sessionStorage.uid=u.id;pg='cars';render()}
 function userLogout(){sessionStorage.removeItem('uid');render()}
-let pg='pos',q='',showArch=false,editInvId='',jobTab='stk',edTab='stk',setTab='shop',stkTab='items',cashTab='summary',dashTab='overview',showHisTools=false,jobAdv=false,lastAddedId='',jobCat='',jobShowAll=false,stkCat='',stkPage=0,stkLowOnly=false,cusTab='all',jobEditCar=false,lastPartSuggest=null,posCart=[],posCat='',posShowAll=false;
+let pg='cars',q='',showArch=false,editInvId='',jobTab='stk',edTab='stk',setTab='shop',stkTab='items',cashTab='summary',dashTab='overview',showHisTools=false,jobAdv=false,lastAddedId='',jobCat='',jobShowAll=false,stkCat='',stkPage=0,stkLowOnly=false,cusTab='all',jobEditCar=false,lastPartSuggest=null,posCart=[],posCat='',posShowAll=false;
 const go=p=>{if(!canSee(p))return toast('ليس لديك صلاحية لهذه الشاشة');pg=p;q='';stkPage=0;render();scrollTo(0,0)};
 const openJob=id=>{jid=id;cz='';jobAdv=false;lastAddedId='';jobShowAll=false;jobCat='';jobEditCar=false;lastPartSuggest=null;go('job')};
 const srch=f=>`<input placeholder="ابحث..." value="${e(q)}" oninput="q=this.value;${f}()" style="margin-bottom:10px">`;
@@ -1245,8 +1245,8 @@ const spArr=(i.paySplit&&i.paySplit.length)?i.paySplit:[];
 const splitRowsHtml=spArr.length>1?`<div style="font-size:.86em;color:#475569"><span>${spArr.map(x=>e(x.m)+': '+n(x.amt)).join(' • ')}</span><span></span></div>`:'';
 const isBw=!dm.roll&&!isPdf&&!!(opt&&opt.bw);
 const tpl=String(v.tpl||'1');
-const wmHex=v.wmTone==='light'?'#cccccc':v.wmTone==='dark'?'#949494':'#b0b0b0';
-const wmHtml=(!dm.roll&&v.wm!==0)?`<div class="iv-wm"><svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg"><polygon points="78,16 182,16 244,78 244,182 182,244 78,244 16,182 16,78" fill="none" stroke="${wmHex}" stroke-width="14" stroke-linejoin="miter"/><text x="130" y="160" text-anchor="middle" fill="${wmHex}" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="94" letter-spacing="-2">MG</text></svg></div>`:'';
+const wmOp=v.wmTone==='light'?'0.10':v.wmTone==='dark'?'0.24':'0.16';
+const wmHtml=(!dm.roll&&v.wm!==0)?`<div class="iv-wm"><img src="${invLogoSrc()}" alt="" style="width:54%;max-width:300px;height:auto;opacity:${wmOp};filter:grayscale(100%)"></div>`:'';
 const showShop=v.shopInfo!==0&&(s.addr||s.phone);
 const logoImg=v.logo?`<img src="${invLogoSrc()}" alt="" style="height:${dm.roll?42:60}px;width:auto">`:'';
 const dtEn=invDateTimeEn(i.date);
@@ -2904,7 +2904,7 @@ rev=res.rev;B=C.clone(res.state);D=norm(C.clone(res.state));saveCache();closeMod
 catch(x){if(err)err.textContent='تعذر الاتصال بالسيرفر'}}
 function setSetTab(t){setTab=t;render()}
 function vSet(){const ai=D.set.ai||{provider:'gemini',geminiKey:'',openaiKey:'',openrouterKey:'',model:''},P3=PTS(),U=D.set.users||[];
-const stabs=[['shop','البيانات والمستخدمين'],['inv','شكل الفاتورة'],['sec','النسخ الاحتياطي والتصفير']];
+const stabs=[['shop','الورشة والمستخدمين'],['bays','الأونشة والأماكن'],['inv','شكل الفاتورة'],['net','السيرفر والتحديثات'],['ai','المساعد الذكي'],['sec','المراقبة والتصفير']];
 return`<div class="pg-head"><h1>الإعدادات</h1></div>${subNavHtml(stabs,setTab,'setSetTab')}
 ${setTab==='bays'?`<div class="cols" style="grid-template-columns:1fr 300px"><div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">عدد الأماكن (${BY().length})</h2><small class="mut">زوّد أو قلّل، وعدّل الأسماء تحت.</small></div><div class="row"><button class="btn o" aria-label="نقص" onclick="bayN(-1);drawBays()">-</button><b id="bcn" style="font-size:1.5rem;min-width:34px;text-align:center"></b><button class="btn o" aria-label="زيادة" onclick="bayN(1);drawBays()">+</button></div></div><div class="fld" id="bl" style="margin-top:14px"></div></div><div class="card"><h2>معاينة الأرضية</h2><div class="g" id="bp"></div></div></div>`:''}
 ${setTab==='shop'?`<div class="card"><h2>بيانات الورشة</h2><div class="g">
