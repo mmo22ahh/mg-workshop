@@ -1,6 +1,6 @@
 {
   "name": "mg-workshop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "نادوره MG - نظام إدارة قطع غيار وصيانة سيارات MG",
   "main": "main.js",
   "author": "نادوره MG <support@mgworkshop.local>",

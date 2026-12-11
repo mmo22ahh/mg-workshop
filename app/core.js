@@ -1,6 +1,6 @@
 (function () {
   const APP_NAME = 'نادوره MG';
-  const APP_VERSION = '1.0.1';
+  const APP_VERSION = '1.0.2';
   const COLS = [
     'parts',
     'cust',
@@ -91,7 +91,7 @@
         tpl: '1',
         font: 'cairo',
         sign: 0,
-        headerNote: 'نادوره MG — قطع غيار وصيانة سيارات MG',
+        headerNote: '',
       },
     },
     seq: 1,
