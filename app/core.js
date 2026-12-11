@@ -1,6 +1,6 @@
 (function () {
-  const APP_NAME = 'مركز صيانة MG';
-  const APP_VERSION = '1.0.0';
+  const APP_NAME = 'نادوره MG';
+  const APP_VERSION = '1.0.1';
   const COLS = [
     'parts',
     'cust',
@@ -64,7 +64,7 @@
       ai: { provider: 'gemini', geminiKey: '', openaiKey: '', openrouterKey: '', model: '' },
       inv: {
         title: 'فاتورة',
-        color: '#c8101c',
+        color: '#c8102e',
         logo: 1,
         xr: 0,
         next: '',
@@ -91,7 +91,7 @@
         tpl: '1',
         font: 'cairo',
         sign: 0,
-        headerNote: 'مركز صيانة وقطع غيار سيارات MG',
+        headerNote: 'نادوره MG — قطع غيار وصيانة سيارات MG',
       },
     },
     seq: 1,

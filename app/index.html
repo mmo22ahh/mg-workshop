@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مركز صيانة MG</title>
+<title>نادوره MG</title>
 <link rel="icon" href="logo.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' capacitor:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: capacitor:; media-src 'self' data: blob: capacitor:; connect-src 'self' http: https: ws: wss:">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--bg:#f5f6f8;--sf:#ffffff;--sf2:#f8fafc;--ink:#0f172a;--mut:#64748b;--ln:#e2e8f0;--pr:#c8101c;--prs:rgba(200,16,28,.07);--pt:#b91c1c;--prt:#fff;--ac:#b45309;--ok:#15803d;--bad:#b91c1c;--sh:0 1px 2px rgba(15,23,42,.04);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d12;--sf:#12151d;--sf2:#181c26;--ink:#f1f5f9;--mut:#8e98a8;--ln:#232936;--pr:#dc2626;--prs:rgba(220,38,38,.12);--pt:#f87171;--prt:#fff;--ac:#d97706;--ok:#22c55e;--bad:#ef4444;--sh:none;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b0d12;--sf:#12151d;--sf2:#181c26;--ink:#f1f5f9;--mut:#8e98a8;--ln:#232936;--pr:#dc2626;--prs:rgba(220,38,38,.12);--pt:#f87171;--prt:#fff;--ac:#d97706;--ok:#22c55e;--bad:#ef4444;--sh:none;color-scheme:dark}
+:root{--bg:#f4f5f7;--sf:#ffffff;--sf2:#f8f9fb;--ink:#0f1117;--mut:#5e6778;--ln:#e2e5ec;--pr:#c8102e;--prs:rgba(200,16,46,.08);--pt:#b30d27;--prt:#fff;--ac:#b45309;--ok:#15803d;--bad:#c8102e;--sh:0 1px 3px rgba(15,17,23,.05);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0c10;--sf:#12141b;--sf2:#191c25;--ink:#f3f5f8;--mut:#8e96a6;--ln:#242834;--pr:#e11d38;--prs:rgba(225,29,56,.15);--pt:#ff4d67;--prt:#fff;--ac:#d97706;--ok:#22c55e;--bad:#ef4444;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0c10;--sf:#12141b;--sf2:#191c25;--ink:#f3f5f8;--mut:#8e96a6;--ln:#242834;--pr:#e11d38;--prs:rgba(225,29,56,.15);--pt:#ff4d67;--prt:#fff;--ac:#d97706;--ok:#22c55e;--bad:#ef4444;--sh:none;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-.app{display:flex;min-height:100vh}
-aside{width:228px;flex:none;background:var(--sf);border-inline-end:1px solid var(--ln);padding:16px 12px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;display:flex;flex-direction:column;gap:4px}
-.brand{padding:2px 10px 14px;margin-bottom:8px;border-bottom:1px solid var(--ln);font-weight:800;font-size:1.06rem;letter-spacing:-.01em}.brand small{display:block;color:var(--mut);font-weight:500;font-size:.75rem;margin-top:2px}
+.app{display:flex;min-height:100vh;border-top:3px solid var(--pr)}
+aside{width:228px;flex:none;background:linear-gradient(180deg,var(--sf) 0%,var(--bg) 100%);border-inline-end:1px solid var(--ln);padding:16px 12px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{padding:6px 10px 14px;margin-bottom:8px;border-bottom:1.5px solid var(--prs);font-weight:800;font-size:1.08rem;letter-spacing:-.01em}.brand small{display:block;color:var(--pt);font-weight:700;font-size:.73rem;margin-top:2px;letter-spacing:.4px}
 #nav{display:flex;flex-direction:column;gap:2px}
 .nav-grp{font-size:.72rem;font-weight:700;color:var(--mut);padding:10px 10px 4px;letter-spacing:.02em;opacity:.85}
 #nav button{display:flex;gap:10px;align-items:center;font:600 .91rem Cairo,Tahoma,sans-serif;padding:8px 10px;border:0;border-inline-start:2.5px solid transparent;background:transparent;color:var(--mut);border-radius:7px;cursor:pointer;text-align:start;white-space:nowrap;transition:background .12s,color .12s}
