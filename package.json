@@ -1,6 +1,6 @@
 {
   "name": "mg-workshop",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "MG - نظام إدارة ورشة وقطع غيار سيارات MG",
   "main": "main.js",
   "author": "MG <support@mgworkshop.local>",

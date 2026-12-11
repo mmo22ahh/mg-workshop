@@ -1,6 +1,6 @@
 (function () {
-  const APP_NAME = 'MG';
-  const APP_VERSION = '1.0.3';
+  const APP_NAME = '';
+  const APP_VERSION = '1.0.4';
   const COLS = [
     'parts',
     'cust',
