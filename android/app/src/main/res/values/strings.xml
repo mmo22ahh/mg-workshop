@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">MG</string>
-    <string name="title_activity_main">MG</string>
+    <string name="app_name">الباجيرو - درش الميكانيكي</string>
+    <string name="title_activity_main">الباجيرو - درش الميكانيكي</string>
     <string name="package_name">com.mgworkshop.app</string>
     <string name="custom_url_scheme">com.mgworkshop.app</string>
 </resources>

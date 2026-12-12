@@ -1,9 +1,9 @@
 {
   "name": "mg-workshop",
-  "version": "1.0.4",
-  "description": "MG - نظام إدارة ورشة وقطع غيار سيارات MG",
+  "version": "1.0.5",
+  "description": "الباجيرو - درش الميكانيكي - نظام إدارة ورشة صيانة السيارات",
   "main": "main.js",
-  "author": "MG <support@mgworkshop.local>",
+  "author": "الباجيرو - درش الميكانيكي <support@workshop.local>",
   "homepage": "https://localhost",
   "license": "MIT",
   "scripts": {
@@ -31,7 +31,7 @@
   },
   "build": {
     "appId": "com.mgworkshop.app",
-    "productName": "MG",
+    "productName": "الباجيرو - درش الميكانيكي",
     "artifactName": "MG-Workshop-${version}-${os}-${arch}.${ext}",
     "compression": "normal",
     "directories": {
